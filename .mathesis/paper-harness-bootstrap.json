@@ -1,0 +1,56 @@
+{
+  "harness_revision": "766fcbd2202f6e90c293e60238fffcee10d1747e",
+  "initial_files": {
+    ".github/workflows/paper-proof.yml": {
+      "mode": "100644",
+      "sha256": "e646e419ac66be8a465bd549d9106f900b0986e5559f01e4dd3c1bcbb82ab519"
+    },
+    ".github/workflows/paper-publish.yml": {
+      "mode": "100644",
+      "sha256": "a9ed3cb8e578febc523ccded0034eed6aa4fe6aca9251c2c6480e07e29a4cc76"
+    },
+    "lean/.gitignore": {
+      "mode": "100644",
+      "sha256": "a69e5dd24957c94585eb2805f2354cf6ad466526891d8b5cfd2c07a2b75fd9b2"
+    },
+    "lean/PROOF_SUBMISSION.md": {
+      "mode": "100644",
+      "sha256": "4265dc7627e2d8ed8579b169e55a9acf48f7b7c9170b04448807aca3ff337408"
+    },
+    "lean/PROPOSITION.md": {
+      "mode": "100644",
+      "sha256": "2623c4020d1a73ff67f167aa7faa519804ecfe6a31db0834673bc4ae67ea3711"
+    },
+    "lean/README.md": {
+      "mode": "100644",
+      "sha256": "15ff1a123e6653e7bfd95ec0a206fdaf80130a3d558b2898b1accedc3637fe05"
+    },
+    "lean/environment/lake-manifest.json": {
+      "mode": "100644",
+      "sha256": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed"
+    },
+    "lean/environment/lakefile.toml": {
+      "mode": "100644",
+      "sha256": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b"
+    },
+    "lean/environment/lean-toolchain": {
+      "mode": "100644",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "lean/targets.json": {
+      "mode": "100644",
+      "sha256": "f6b189d78b3266d81c81d53f2f44ea390b6d7afdac9418384f71bb2ec61c3165"
+    }
+  },
+  "manuscript": {
+    "repository": "mathesis-papers/10.5281-zenodo.25574829-sharp-stabilization-of-composition-ranges-extending-ibarz-s-and-siebert-s",
+    "sha256": {
+      "pdf": "2a7629db385a895bd72700ca353e1999adef2e449a10ee24ad7457c0479b7729",
+      "source": "d103445f8ec05712e54d220f4ba1c28c40bbd5aed0dc40a0882e9841f7560739"
+    },
+    "version": 3,
+    "work": "oeis-a323111-half-total-composition-range"
+  },
+  "profile": "mathlib",
+  "schema": "mathesis.paper-harness-bootstrap.v1"
+}

@@ -1,0 +1,325 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Sharp stabilization of composition ranges extending Ibarz's and Siebert's proofs of Kot\v{e}\v{s}ovec's conjecture},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Integer compositions; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Sharp stabilization of composition ranges\\ extending Ibarz's and Siebert's proofs\\ of Kot\v{e}\v{s}ovec's conjecture}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{22 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the independent proofs by Ibarz and Siebert (xor2k)
+\cite{ib,xor} of 29 November 2026 that, as Kot\v{e}\v{s}ovec conjectured
+(OEIS A323111, revision 14, second formula, 7 January 2019),
+the number $a(n)$ of compositions of $2n$ with range $n$ is asymptotic
+to $n2^{n-3}$. For fixed $n\ge1$, the count at sum $n+k$ and range $k$
+increases strictly with positive integer $k$ until it reaches $a(n)$
+at $k\ge n-2$. Lowering the leftmost maximum marks a repeated
+minimum. For $3\le n-k<k+4$ we count the missing marks exactly by
+identifying a single competing part. Inclusion--exclusion accounts
+for multiple competitors when $n-k\ge k+4$. Counting unique minima gives
+$(n+2)2^{n-3}-a(n)\sim n\varphi^{n-5}/5$, where $\varphi=(1+\sqrt5)/2$.
+\end{abstract}
+
+\section{When does the count stabilize?}
+
+A composition of $N$ is an ordered list of positive integers with sum $N$.
+Its range is its largest part minus its smallest. Write $T(N,k)$ for
+the number of such lists of range $k$ and $a(n)=T(2n,n)$ as in
+Heinz's entries \cite{diag,triangle}. In the second formula of A323111,
+revision 14, V\'aclav Kot\v{e}\v{s}ovec writes
+\textquotedblleft\texttt{Conjecture: a(n) \string~ n * 2\string^(n-3).}\textquotedblright{}
+We prove that $T(n+k,k)$ equals this diagonal value exactly when
+$k\ge n-2$ for $n,k\ge1$, and count the difference for smaller $k$.
+
+Ibarz \cite{ib} removes the unique maximum and counts the two lists on
+either side. Siebert (xor2k) \cite{xor} counts insertion positions
+according to whether the list contains a one. We keep the position
+even when several parts share the maximum. The idea comes from
+Vladeta Jovovic's partition identity in \href{https://oeis.org/A117989}{A117989}
+(comment of 9 May 2008). Dhar \cite[Eq.~(2.2), p.~2, and \S5, p.~5]{dhar}
+raises one of the repeated smallest parts by $n$. In an ordered list,
+raising a $1$ in $(1,1,1)$ by $3$ gives three different lists.
+
+Write $S_n$ for the total multiplicity of minima in compositions of $n$
+and $U_n$ for the number with a unique minimum \cite{minima}.
+Knopfmacher and Munagi \cite[Prop.~1, p.~198]{km} count by length,
+minimum and multiplicity. Sequence Machine \cite{sm} recorded the
+numerical match $a(n)=S_n-U_n$. The following bijection explains it.
+
+\begin{theorem}\label{thm:main}
+For integers $n,k\ge1$, let $T(N,k)$ count compositions of $N$
+of range $k$ and put $a(n)=T(2n,n)$. Then
+\[
+ T(n+k,k)\le a(n),\qquad T(n+k,k)=a(n)\iff k\ge n-2.
+\]
+For $1\le k<n-2$ one has $T(n+k,k)<T(n+k+1,k+1)$.
+Moreover, $a(n)$ counts compositions of $n$ with one marked occurrence
+of a minimum that occurs at least twice.
+\end{theorem}
+
+\begin{proof}
+Lower the leftmost maximum $m+k$ by $k$ and mark its position.
+A second copy of the minimum $m$ remains because $k>0$. Raising the
+mark recovers the input. A marked list of sum $n$ with repeated minimum
+$m$ is in the image precisely when all entries before the mark are
+less than $m+k$ and all entries after it are at most $m+k$.
+
+These images are nested as $k$ increases. When $k\ge n-2$,
+the two copies of $m$ leave at most $n-2m<m+k$ for every other
+part. Thus the image is full, in particular at $k=n$. For $k<n-2$
+take $(k+1,\underline{1},1)$ followed by $n-k-3$ ones.
+The initial part excludes this mark at $k$ and permits it at $k+1$.
+This proves strict increase and the threshold.
+\end{proof}
+
+\section{The deficit below the threshold}
+
+A competitor for a marked minimum $m$ is a part larger than $m+k$
+anywhere, or a part equal to $m+k$ before the mark. By the proof of
+Theorem~\ref{thm:main} a mark on a repeated minimum is missing precisely when it has a competitor.
+
+\begin{corollary}\label{cor:boundary}
+For integers $n,k\ge1$ with $3\le d=n-k<k+4$, let $T(N,j)$ count
+compositions of $N$ of range $j$. For each composition $x$ of $d$
+write $\ell$ for its length and $t$ for the multiplicity of its minimum.
+Then
+\[
+ T(2n,n)-T(n+k,k)
+ =\sum_{x:\,t\ge2} t(\ell-t)+\sum_{x:\,t\ge3}\binom{t}{2}.
+\]
+In particular the deficit is $3$ at $k=n-3$ for $n\ge4$.
+\end{corollary}
+
+\begin{proof}
+Two competitors and two minima sum to at least $2k+4>n$.
+Lower the sole competitor by $k$, keeping its position. If it now
+exceeds the minimum, the resulting composition of $d$ allows $t\ge2$
+choices of mark and $\ell-t$ choices of competitor. If it becomes
+a minimum, then $t\ge3$ and the competitor must be the earlier of
+two chosen minima. Raising the chosen competitor reverses each construction.
+For $d=3$ only $(1,1,1)$ contributes, giving three pairs.
+\end{proof}
+
+\begin{theorem}\label{thm:all}
+For integers $n,k\ge1$, let $T(N,j)$ count compositions of $N$ of
+range $j$. For $r\ge1$ and any integer $s$, define
+\[
+ B_r(s)=\sum_{x}\ \sum_{h=0}^{\min(r,t-2)}
+ \binom{t}{h+1}\binom{\ell-t}{r-h},
+\]
+where $x$ runs over all compositions of $s$ with a repeated minimum,
+$\ell$ is the length of $x$ and $t$ is the multiplicity of its minimum.
+For $s<1$ there are no such compositions. Empty sums and binomial coefficients with lower
+index greater than the upper index are zero. Then
+\[
+ T(2n,n)-T(n+k,k)=
+ \sum_{r=1}^{\lfloor(n-2)/(k+1)\rfloor}(-1)^{r+1}B_r(n-rk).
+\]
+The quantity $B_1(n-k)$ alone gives the deficit exactly for $n<2k+4$.
+It overcounts by four at $n=2k+4$.
+\end{theorem}
+
+\begin{proof}
+Count marks on repeated minima of compositions of $n$ together with
+a choice of $r$ distinct competitors. Their sum, including two minima,
+is at least $r(k+1)+2$. Lower all chosen parts by $k$. The sum is now
+$n-rk$ and the minimum is unchanged. Suppose $h$ chosen parts become
+minima. In the resulting list choose $h+1$ of the $t$ minima. The last
+of these is the mark, since each selected tie must precede it. The other
+$h$ positions will be raised, leaving at least two minima precisely when
+$h\le t-2$. Choose the other $r-h$ positions among the $\ell-t$
+nonminimum parts. Raising all selected competitors by $k$ reverses
+the operation, with no restriction on unselected positions. This proves
+the count $B_r(n-rk)$.
+
+A mark with $q>0$ competitors thus contributes
+$\sum_{r=1}^q(-1)^{r+1}\binom qr=1$, and a mark with none contributes
+zero. The first term alone counts each missing mark $q$ times.
+For every $n\ge2k+4$, the list $(k+1,k+1,\underline{1},1)$ followed
+by $n-2k-4$ ones exhibits an overcount. At equality only $r=2$
+can correct the first term, and $B_2(4)=\binom43=4$ since only
+$(1,1,1,1)$ has enough positions.
+\end{proof}
+
+For example, at $(n,k)=(6,1)$ the deficit is $B_1(5)-B_2(4)=40-4=36$.
+Here $(1,1,1,1,1)$ contributes ten to $B_1(5)$, the four arrangements
+of $(2,1,1,1)$ contribute six each, and the three arrangements of
+$(3,1,1)$ contribute two each.
+
+\section{The correction from unique minima}
+
+\begin{theorem}\label{thm:asymp}
+For each integer $n\ge1$ let $a(n)$ count compositions of $2n$ of range $n$
+and $U_n$ count compositions of $n$ with a unique minimum. Put $\varphi=(1+\sqrt5)/2$. For $n\ge2$,
+\[
+ (n+2)2^{n-3}-a(n)=U_n-U_{n-1}
+ \sim \frac{n\varphi^{n-5}}{5}
+ \qquad(n\to\infty).
+\]
+In particular, $a(n)\sim n2^{n-3}$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:main} gives $a(n)=S_n-U_n$ since each unique
+minimum contributes one mark to $S_n$. To count $S_n$, first mark a part equal to $1$. In a row of $n$ units,
+each of the $n-1$ gaps may be cut or left uncut. Isolating an end unit
+forces one cut, and isolating an interior unit forces two. Thus the
+number of marks, as in Chinn et al.\ \cite{chinn} and
+Kitaev et al.\ \cite[Cor.~3.3, p.~8]{kmp}, is
+\[
+ 2\cdot 2^{n-2}+(n-2)2^{n-3}=(n+2)2^{n-3},
+\]
+where the interior contribution is zero at $n=2$. For every other
+mark, decrease the marked minimum by one. It becomes the unique
+minimum of a composition of $n-1$. Conversely, raising the unique
+minimum by one and marking it leaves it at most as large as every
+other part. Hence $S_n=(n+2)2^{n-3}+U_{n-1}$, giving the identity
+by subtraction. The same identity for $S_n$ follows from the generating
+functions in A097941 and A105039 \cite{minima}. Removing the first
+summand $z(1-z)^2/(1-2z)^2$ from the former leaves $z$ times the latter.
+
+At $n=1$ the number of ones is $1=U_1+a(1)$.
+Thus summing the number of ones minus $a(j)$ over $1\le j\le n$
+gives $U_n$, the partial sum recorded by Sequence Machine \cite{sm}.
+
+We derive Kot\v{e}\v{s}ovec's estimate for $U_n$ in A105039 \cite{minima}.
+When the unique minimum is $1$, the lists on either side of it have
+parts at least $2$ and may be empty. Their ordinary generating function
+by sum is
+\[
+ C(z)=\sum_{j\ge0}(z^2+z^3+\cdots)^j=\frac{1-z}{1-z-z^2}.
+\]
+The generating function for the whole list is $zC(z)^2$.
+Put $r=1/\varphi$, so that $1-z-z^2=(1-z/r)(1+rz)$. The coefficient
+of $(1-z/r)^{-2}$ in the partial fraction expansion is
+\[
+ \frac{r(1-r)^2}{(1+r^2)^2}=\frac{r^3}{5},
+\]
+since $1-r=r^2$ and $1+r^2=\sqrt5\,r$. This term contributes
+$(n+1)r^{3-n}/5$ at degree $n$. The simple pole at $r$ contributes
+$O(r^{-n})$, and the two terms at $-1/r$ contribute $O(nr^n)$.
+
+For a unique minimum $m\ge2$, all other parts are at least $3$.
+At $z=2/3$ the sum of their individual weights is
+$z^3/(1-z)=8/9$. The series counting these lists is therefore bounded
+there by
+\[
+ \sum_{m\ge2} z^m\left(1-\frac{z^3}{1-z}\right)^{-2}<\infty.
+\]
+Nonnegativity bounds its coefficient of degree $n$ by $O((3/2)^n)$.
+Since $3/2<\varphi$, we obtain $U_n\sim n\varphi^{n-3}/5$.
+Now $U_{n-1}/U_n\to r$, so the difference is asymptotic to
+$(1-r)U_n$. This gives the stated deficit, which is $o(n2^{n-3})$
+because $\varphi<2$.
+\end{proof}
+
+This also recovers $S_n\sim n2^{n-3}$, obtained by Knopfmacher and
+Munagi \cite[p.~198, discussion of \S3]{km} and recorded in A097941 \cite{minima}.
+
+\section{Keeping the range fixed}
+
+For fixed $k$, the lists with minimum $1$ determine the exponential growth rate.
+
+\begin{proposition}
+Let $T(N,k)$ count compositions of $N$ of range $k$.
+For each fixed integer $k\ge1$, the limit in Kot\v{e}\v{s}ovec's comment
+on A214258 \cite{triangle} is
+\[
+ \lim_{N\to\infty} T(N,k)^{1/N}=d,
+ \qquad d^{k+2}-2d^{k+1}+1=0,\qquad d>1.
+\]
+\end{proposition}
+\begin{proof}
+There is a unique $d>1$ with $\sum_{j=1}^{k+1}d^{-j}=1$, since the
+sum decreases continuously from $k+1$ to $0$. Summing the geometric
+series gives the displayed equation. Let $F_m(N)$ count lists of sum
+$N$ with parts in $[m,m+k]$, including the empty list at zero, and
+put $F_m(N)=0$ for $N<0$. Removing the first part gives
+\[
+ F_m(N)=\sum_{j=m}^{m+k}F_m(N-j)\quad(N\ge1).
+\]
+Induction gives $F_m(N)\le d^N$ since $\sum_{j=m}^{m+k}d^{-j}\le1$.
+For $m=1$ we also have $F_1(N)\ge c d^N$ for $N\ge0$, where
+$c=\min_{0\le i\le k}F_1(i)d^{-i}>0$. Indeed, all ones are allowed,
+and induction from $N=k+1$ uses the full sum of weights.
+
+Prefixing $1,k+1$ to a list counted by $F_1(N-k-2)$ forces range $k$.
+For the upper bound, sum over at most $N$ possible minima. Thus
+$c d^{N-k-2}\le T(N,k)\le N d^N$ for $N\ge k+2$.
+Taking $N$th roots proves the limit.
+\end{proof}
+
+\paragraph{Verification.}
+In \href{https://github.com/the-omega-institute/trureturing/blob/66f311268c032a544f5ec96c22e5053d5e68360d/D5/S3/Combinatorics/Compositions/HeinzA323111.lean}{\texttt{HeinzA323111.lean}},
+\texttt{count} counts compositions of $2n$ with attained extrema
+differing by $n$. The equivalence \texttt{repeatedEquiv} identifies these lists
+with marked repeated minima for $n>0$. The theorem \texttt{result} proves
+$8a(n)/(n2^n)\to1$. The solutions of
+\href{https://github.com/lefttosolve2/open-math-agents/blob/0b04ba76b95e1748377464c14a8aa2f3574438e6/proofs/oeis-a323111.lean#L362}{Ibarz} \cite{ib}
+and \href{https://github.com/lefttosolve2/open-math-agents/blob/a59b15a442e57130761d53dcc26df8b5777bddba/proofs/oeis-a323111.lean#L690}{Siebert} \cite{xor}
+each prove $a(n)\sim n2^{n-3}$.
+The strict increase, sharp threshold, deficit formulas, first difference,
+secondary asymptotic and fixed-range limit have written proofs above. Direct counting
+by minimum and maximum agrees with Heinz's table for $1\le n\le200$.
+
+\newpage
+\begin{thebibliography}{10}
+\bibitem{ib} Julian Ibarz (julianibarz),
+\href{https://github.com/lefttosolve2/open-math-agents/blob/0b04ba76b95e1748377464c14a8aa2f3574438e6/proofs/oeis-a323111.lean#L362}{\texttt{oeis-a323111.lean}},
+Left to Solve, 29 November 2026, lines 362--383, \texttt{main'} and
+\texttt{OMA.solution}.
+\bibitem{xor} Michael Siebert (xor2k),
+\href{https://github.com/lefttosolve2/open-math-agents/blob/a59b15a442e57130761d53dcc26df8b5777bddba/proofs/oeis-a323111.lean#L690}{\texttt{oeis-a323111.lean}},
+Left to Solve, 29 November 2026, lines 690--778, \texttt{proof\_main}
+and \texttt{OMA.solution}.
+\bibitem{diag} A. P. Heinz, \href{https://oeis.org/A323111}{OEIS A323111},
+revision 14, second formula by V. Kot\v{e}\v{s}ovec (7 January 2019), and
+\href{https://oeis.org/A323111/b323111.txt}{table of 200 values}.
+\bibitem{triangle} A. P. Heinz, \href{https://oeis.org/A214258}{OEIS A214258},
+revision 36, comment by V. Kot\v{e}\v{s}ovec (7 January 2019).
+\bibitem{dhar} A. Dhar, Proofs of Two Formulas of Vladeta Jovovic,
+\emph{The Mathematics Student} 93 (2024), 24--29.
+\href{https://arxiv.org/abs/2112.07762v2}{arXiv:2112.07762v2}.
+\bibitem{minima} V. Jovovic, \href{https://oeis.org/A097941}{OEIS A097941}
+and \href{https://oeis.org/A105039}{A105039}, with asymptotic formulas
+by V. Kot\v{e}\v{s}ovec (2014, 2021).
+\bibitem{km} A. Knopfmacher and A. O. Munagi,
+\href{https://doi.org/10.1007/978-3-642-30979-3_11}{Smallest Parts in Compositions},
+in I. S. Kotsireas and E. V. Zima (eds.), \emph{Advances in Combinatorics},
+Springer, 2013, pp.~197--207.
+\bibitem{sm} Sequence Machine, numerical formulas for
+\href{https://github.com/jonmaiga/sequence-machine-data/blob/9e0e1f22691d41a8d141f85012cd4ac8eb53e0ba/oeis/A323/A323111.programs.json#L5-L7}{A323111}
+(24 November 2021) and
+\href{https://github.com/jonmaiga/sequence-machine-data/blob/9e0e1f22691d41a8d141f85012cd4ac8eb53e0ba/oeis/A105/A105039.programs.json#L20-L22}{A105039}
+(29 April 2022), using \href{https://oeis.org/A045623}{A045623} for ones.
+\bibitem{chinn} P. Chinn, G. Colyer, M. Flashman and E. Migliore,
+\href{https://doi.org/10.1080/10511979208965656}{Cuisenaire Rods Go to College},
+\emph{PRIMUS} 2 (1992), 118--130, cited in \cite{kmp}, p.~8.
+\bibitem{kmp} S. Kitaev, T. B. McAllister and T. K. Petersen,
+\href{https://math.colgate.edu/~integers/g34/g34.pdf}{Enumerating Segmented Patterns in Compositions and Encoding by Restricted Permutations},
+\emph{Integers} 6 (2006), A34.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

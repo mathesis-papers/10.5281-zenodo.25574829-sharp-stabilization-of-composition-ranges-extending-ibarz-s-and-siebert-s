@@ -1,0 +1,189 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:oeis-a323111-half-total-composition-range:3:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "66f311268c032a544f5ec96c22e5053d5e68360d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/66f311268c032a544f5ec96c22e5053d5e68360d/D5/S3/Combinatorics/Compositions/HeinzA323111.lean"
+      },
+      "lineage": "collected:oeis-a323111-half-total-composition-range:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a323111-half-total-composition-range",
+      "scope": "in_scope",
+      "statement": "For integers $n,k\\ge1$, let $T(N,k)$ count compositions of $N$\nof range $k$ and put $a(n)=T(2n,n)$. Then\n\\[\n T(n+k,k)\\le a(n),\\qquad T(n+k,k)=a(n)\\iff k\\ge n-2.\n\\]\nFor $1\\le k<n-2$ one has $T(n+k,k)<T(n+k+1,k+1)$.\nMoreover, $a(n)$ counts compositions of $n$ with one marked occurrence\nof a minimum that occurs at least twice.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp stabilization of composition ranges extending Ibarz's and Siebert's proofs of Kotěšovec's conjecture",
+      "toolchain": null,
+      "version": 3,
+      "work": "oeis-a323111-half-total-composition-range"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:oeis-a323111-half-total-composition-range:3:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "66f311268c032a544f5ec96c22e5053d5e68360d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/66f311268c032a544f5ec96c22e5053d5e68360d/D5/S3/Combinatorics/Compositions/HeinzA323111.lean"
+      },
+      "lineage": "collected:oeis-a323111-half-total-composition-range:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a323111-half-total-composition-range",
+      "scope": "in_scope",
+      "statement": "For integers $n,k\\ge1$ with $3\\le d=n-k<k+4$, let $T(N,j)$ count\ncompositions of $N$ of range $j$. For each composition $x$ of $d$\nwrite $\\ell$ for its length and $t$ for the multiplicity of its minimum.\nThen\n\\[\n T(2n,n)-T(n+k,k)\n =\\sum_{x:\\,t\\ge2} t(\\ell-t)+\\sum_{x:\\,t\\ge3}\\binom{t}{2}.\n\\]\nIn particular the deficit is $3$ at $k=n-3$ for $n\\ge4$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp stabilization of composition ranges extending Ibarz's and Siebert's proofs of Kotěšovec's conjecture",
+      "toolchain": null,
+      "version": 3,
+      "work": "oeis-a323111-half-total-composition-range"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:oeis-a323111-half-total-composition-range:3:s3",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "66f311268c032a544f5ec96c22e5053d5e68360d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/66f311268c032a544f5ec96c22e5053d5e68360d/D5/S3/Combinatorics/Compositions/HeinzA323111.lean"
+      },
+      "lineage": "collected:oeis-a323111-half-total-composition-range:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a323111-half-total-composition-range",
+      "scope": "in_scope",
+      "statement": "For integers $n,k\\ge1$, let $T(N,j)$ count compositions of $N$ of\nrange $j$. For $r\\ge1$ and any integer $s$, define\n\\[\n B_r(s)=\\sum_{x}\\ \\sum_{h=0}^{\\min(r,t-2)}\n \\binom{t}{h+1}\\binom{\\ell-t}{r-h},\n\\]\nwhere $x$ runs over all compositions of $s$ with a repeated minimum,\n$\\ell$ is the length of $x$ and $t$ is the multiplicity of its minimum.\nFor $s<1$ there are no such compositions. Empty sums and binomial coefficients with lower\nindex greater than the upper index are zero. Then\n\\[\n T(2n,n)-T(n+k,k)=\n \\sum_{r=1}^{\\lfloor(n-2)/(k+1)\\rfloor}(-1)^{r+1}B_r(n-rk).\n\\]\nThe quantity $B_1(n-k)$ alone gives the deficit exactly for $n<2k+4$.\nIt overcounts by four at $n=2k+4$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp stabilization of composition ranges extending Ibarz's and Siebert's proofs of Kotěšovec's conjecture",
+      "toolchain": null,
+      "version": 3,
+      "work": "oeis-a323111-half-total-composition-range"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:oeis-a323111-half-total-composition-range:3:s4",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "66f311268c032a544f5ec96c22e5053d5e68360d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/66f311268c032a544f5ec96c22e5053d5e68360d/D5/S3/Combinatorics/Compositions/HeinzA323111.lean"
+      },
+      "lineage": "collected:oeis-a323111-half-total-composition-range:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a323111-half-total-composition-range",
+      "scope": "in_scope",
+      "statement": "For each integer $n\\ge1$ let $a(n)$ count compositions of $2n$ of range $n$\nand $U_n$ count compositions of $n$ with a unique minimum. Put $\\varphi=(1+\\sqrt5)/2$. For $n\\ge2$,\n\\[\n (n+2)2^{n-3}-a(n)=U_n-U_{n-1}\n \\sim \\frac{n\\varphi^{n-5}}{5}\n \\qquad(n\\to\\infty).\n\\]\nIn particular, $a(n)\\sim n2^{n-3}$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp stabilization of composition ranges extending Ibarz's and Siebert's proofs of Kotěšovec's conjecture",
+      "toolchain": null,
+      "version": 3,
+      "work": "oeis-a323111-half-total-composition-range"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s5",
+      "contributor": null,
+      "identity": "collected:oeis-a323111-half-total-composition-range:3:s5",
+      "kind": "paper",
+      "label": "Proposition",
+      "lean_source": {
+        "revision": "66f311268c032a544f5ec96c22e5053d5e68360d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/66f311268c032a544f5ec96c22e5053d5e68360d/D5/S3/Combinatorics/Compositions/HeinzA323111.lean"
+      },
+      "lineage": "collected:oeis-a323111-half-total-composition-range:s5",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a323111-half-total-composition-range",
+      "scope": "in_scope",
+      "statement": "Let $T(N,k)$ count compositions of $N$ of range $k$.\nFor each fixed integer $k\\ge1$, the limit in Kot\\v{e}\\v{s}ovec's comment\non A214258 \\cite{triangle} is\n\\[\n \\lim_{N\\to\\infty} T(N,k)^{1/N}=d,\n \\qquad d^{k+2}-2d^{k+1}+1=0,\\qquad d>1.\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp stabilization of composition ranges extending Ibarz's and Siebert's proofs of Kotěšovec's conjecture",
+      "toolchain": null,
+      "version": 3,
+      "work": "oeis-a323111-half-total-composition-range"
+    }
+  ]
+}
